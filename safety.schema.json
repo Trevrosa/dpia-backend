@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dpia.safety.schema.json",
+  "title": "safety definitions",
+  "description": "defines the level of safety for a range of temperatures and humidities",
+  "type": "object",
+  "properties": {
+    "defs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/def"
+      }
+    }
+  },
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["ok", "caution", "danger"]
+        },
+        "humidity": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "def": {
+      "type": "object",
+      "properties": {
+        "temperature": {
+          "type": "integer"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rule"
+          }
+        }
+      }
+    }
+  }
+}

@@ -88,6 +88,7 @@ async fn main() -> anyhow::Result<()> {
             get(get_data).layer(CompressionLayer::new().zstd(true)),
         )
         .route("/time", get(time))
+        .route("/safety", get(get_safety))
         .layer(TimeoutLayer::with_status_code(
             StatusCode::REQUEST_TIMEOUT,
             Duration::from_secs(10),
@@ -106,6 +107,17 @@ async fn main() -> anyhow::Result<()> {
         .await?;
 
     Ok(())
+}
+
+#[instrument(skip_all)]
+async fn get_safety() -> Response<String> {
+    let file = tokio::fs::read_to_string("safety.json").await.expect("must exist");
+
+    Response::builder()
+        .header("Content-Type", "application/json")
+        .header("content-size", file.len())
+        .body(file)
+        .unwrap()
 }
 
 // returns the millis since the unix epoch, offset from utc by the client's timezone

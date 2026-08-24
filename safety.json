@@ -1,0 +1,118 @@
+{
+  "$schema": "./safety.schema.json",
+  "defs": [
+    {
+      "temperature": 28,
+      "rules": [
+        {
+          "humidity": [50, 80],
+          "level": "ok"
+        },
+        {
+          "humidity": [90, 100],
+          "level": "caution"
+        }
+      ]
+    },
+    {
+      "temperature": 29,
+      "rules": [
+        {
+          "humidity": [50, 60],
+          "level": "ok"
+        },
+        {
+          "humidity": [70, 100],
+          "level": "caution"
+        }
+      ]
+    },
+    {
+      "temperature": 30,
+      "rules": [
+        {
+          "humidity": [50, 50],
+          "level": "ok"
+        },
+        {
+          "humidity": [60, 80],
+          "level": "caution"
+        },
+        {
+          "humidity": [90, 100],
+          "level": "danger"
+        }
+      ]
+    },
+    {
+      "temperature": 31,
+      "rules": [
+        {
+          "humidity": [50, 70],
+          "level": "caution"
+        },
+        {
+          "humidity": [80, 100],
+          "level": "danger"
+        }
+      ]
+    },
+    {
+      "temperature": 32,
+      "rules": [
+        {
+          "humidity": [50, 70],
+          "level": "caution"
+        },
+        {
+          "humidity": [80, 100],
+          "level": "danger"
+        }
+      ]
+    },
+    {
+      "temperature": 33,
+      "rules": [
+        {
+          "humidity": [50, 60],
+          "level": "caution"
+        },
+        {
+          "humidity": [70, 100],
+          "level": "danger"
+        }
+      ]
+    },
+    {
+      "temperature": 34,
+      "rules": [
+        {
+          "humidity": [50, 50],
+          "level": "caution"
+        },
+        {
+          "humidity": [60, 100],
+          "level": "danger"
+        }
+      ]
+    },
+    {
+      "temperature": 35,
+      "rules": [
+        {
+          "humidity": [50, 100],
+          "level": "danger"
+        }
+      ]
+    },
+    {
+      "temperature": 36,
+      "rules": [
+        {
+          "humidity": [50, 100],
+          "level": "danger"
+        }
+      ]
+    }
+  ]
+}
