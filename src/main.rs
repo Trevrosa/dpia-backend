@@ -1,7 +1,10 @@
+mod format;
+mod safety;
+
 use std::{
     env,
     net::{Ipv4Addr, SocketAddrV4},
-    sync::LazyLock,
+    sync::{LazyLock, OnceLock},
     time::Duration,
 };
 
@@ -25,6 +28,8 @@ use tower_http::{
 };
 use tracing::{info, instrument, level_filters::LevelFilter, warn};
 use tracing_subscriber::{EnvFilter, Layer, layer::SubscriberExt, util::SubscriberInitExt};
+
+use crate::format::Ser;
 
 #[derive(Clone)]
 struct AppState {
@@ -109,15 +114,24 @@ async fn main() -> anyhow::Result<()> {
     Ok(())
 }
 
-#[instrument(skip_all)]
-async fn get_safety() -> Response<String> {
-    let file = tokio::fs::read_to_string("safety.json").await.expect("must exist");
+static SAFETY: OnceLock<String> = OnceLock::new();
 
-    Response::builder()
-        .header("Content-Type", "application/json")
-        .header("content-size", file.len())
-        .body(file)
-        .unwrap()
+#[instrument(skip_all)]
+async fn get_safety<'a>() -> Result<&'a str, StatusCode> {
+    if let Some(safety) = SAFETY.get() {
+        Ok(safety)
+    } else {
+        let file = tokio::fs::read_to_string("safety.json")
+            .await
+            .expect("must exist");
+        let defs: safety::Defs =
+            serde_json::from_str(&file).map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+        let serialized = defs
+            .serialize()
+            .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+
+        Ok(SAFETY.get_or_init(|| serialized))
+    }
 }
 
 // returns the millis since the unix epoch, offset from utc by the client's timezone
