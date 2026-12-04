@@ -126,11 +126,7 @@ async fn get_safety<'a>() -> Result<&'a str, StatusCode> {
             .expect("must exist");
         let defs: safety::Defs =
             serde_json::from_str(&file).map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
-        let serialized = defs
-            .serialize()
-            .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
-
-        Ok(SAFETY.get_or_init(|| serialized))
+        Ok(SAFETY.get_or_init(|| defs.serialize()))
     }
 }
 

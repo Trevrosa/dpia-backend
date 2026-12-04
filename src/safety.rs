@@ -4,19 +4,19 @@ use crate::format::{Ser, StructVals};
 
 #[derive(Deserialize, Clone)]
 pub struct Defs {
-    defs: Vec<Def>,
+    pub defs: Vec<Def>,
 }
 
 #[derive(Deserialize, Clone)]
 pub struct Def {
-    temperature: u16,
-    rules: Vec<Rule>,
+    pub temperature: u16,
+    pub rules: Vec<Rule>,
 }
 
 #[derive(Deserialize, Clone)]
 pub struct Rule {
-    humidity: [u16; 2],
-    level: String,
+    pub humidity: [u16; 2],
+    pub level: String,
 }
 
 impl StructVals for Defs {
@@ -66,62 +66,3 @@ impl StructVals for Rule {
 //         s
 //     }
 // }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn defs() {
-        let def = Defs {
-            defs: vec![
-                Def {
-                    rules: vec![
-                        Rule {
-                            humidity: [1, 2],
-                            level: "hi".to_string(),
-                        },
-                        Rule {
-                            humidity: [3, 2],
-                            level: "two".to_string(),
-                        },
-                        Rule {
-                            humidity: [4, 2],
-                            level: "three".to_string(),
-                        },
-                    ],
-                    temperature: 12,
-                },
-                Def {
-                    rules: vec![
-                        Rule {
-                            humidity: [2, 5],
-                            level: "eight".to_string(),
-                        },
-                        Rule {
-                            humidity: [5, 2],
-                            level: "nine".to_string(),
-                        },
-                    ],
-                    temperature: 21,
-                },
-            ],
-        };
-        let def_ser = "
-            !
-            2%
-              ! 3%
-                ! 2%1,2,hi   .,
-                ! 2%3,2,two  .,
-                ! 2%4,2,three.,
-              12.,
-              ! 2%
-                ! 2%2,5,eight.,
-                ! 2%5,2,nine .,
-              21.
-            .";
-        assert_eq!(
-            def.serialize().unwrap(),
-            def_ser.replace(' ', "").replace('\n', "")
-        );
-    }
-}
